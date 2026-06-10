@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTRO WL — CLASSIFIED ARCHIVES // TASKFORCE</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{fbi:{dark:'#030508',navy:'#0a1020',panel:'#0d1628',red:'#c0392b',orange:'#e67e22',yellow:'#f1c40f',accent:'#1a2640',muted:'#4a6080',green:'#00ff41'}},fontFamily:{mono:['JetBrains Mono','monospace'],title:['Oswald','sans-serif']}}}}</script>
+<style>
+:root{--scan-speed:6s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background-color:#030508;background-image:radial-gradient(ellipse at 15% 40%,rgba(192,57,43,.06) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(0,255,65,.03) 0%,transparent 50%),repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,255,65,.015) 39px,rgba(0,255,65,.015) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(0,255,65,.008) 39px,rgba(0,255,65,.008) 40px);color:#a8c4d8;font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.12) 2px,rgba(0,0,0,.12) 4px);pointer-events:none;z-index:999}
+body::after{content:'';position:fixed;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(0,255,65,.4) 50%,transparent 100%);animation:scanline var(--scan-speed) linear infinite;pointer-events:none;z-index:998}
+@keyframes scanline{0%{top:-10px;opacity:0}5%{opacity:1}95%{opacity:1}100%{top:100vh;opacity:0}}
+@keyframes glitch{0%,100%{text-shadow:none;transform:none}92%{text-shadow:none}93%{text-shadow:-2px 0 #c0392b,2px 0 #00ff41;transform:skewX(-1deg)}94%{text-shadow:2px 0 #c0392b,-2px 0 #00ff41;transform:skewX(1deg)}95%{text-shadow:none;transform:none}97%{text-shadow:-1px 0 #c0392b;transform:skewX(-.5deg)}98%{text-shadow:none;transform:none}}
+.glitch{animation:glitch 8s ease-in-out infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.blink{animation:blink 1s step-start infinite}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}
+.pulse-red{animation:pulse-red 2s ease-in-out infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+@keyframes slideDown{from{opacity:0;max-height:0;transform:translateY(-8px)}to{opacity:1;max-height:2000px;transform:translateY(0)}}
+@keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+.alert-bar{background:#c0392b;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.15em;overflow:hidden;position:relative;z-index:10}
+.classif-banner{background:repeating-linear-gradient(45deg,#c0392b,#c0392b 10px,#8b0000 10px,#8b0000 20px);position:relative;z-index:10}
+.alert-scroll{display:inline-block;white-space:nowrap;animation:ticker 28s linear infinite}
+.site-header{background:linear-gradient(180deg,#0a1020 0%,#0d1628 100%);border-bottom:2px solid #c0392b;position:relative;z-index:10}
+.fbi-seal{width:64px;height:64px;border:2px solid #c0392b;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#1a0a0a 0%,#0a1020 100%);position:relative}
+.fbi-seal::before{content:'';position:absolute;inset:4px;border:1px solid rgba(192,57,43,.4);border-radius:50%}
+.stamp{display:inline-block;border:3px solid;padding:2px 12px;font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.2em;transform:rotate(-3deg);font-size:.75rem}
+.stamp-red{border-color:#c0392b;color:#c0392b}
+.stamp-yellow{border-color:#f1c40f;color:#f1c40f}
+.stamp-green{border-color:#00ff41;color:#00ff41}
+.nav-item{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border:1px solid transparent;transition:all .2s;cursor:pointer}
+.nav-item:hover{border-color:rgba(192,57,43,.5);color:#fff;background:rgba(192,57,43,.08)}
+.nav-item.active{border-color:#c0392b;color:#c0392b}
+.hero-section{border-bottom:1px solid rgba(192,57,43,.2);position:relative;overflow:hidden}
+.hero-section::before{content:'WL';position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:22vw;font-weight:700;color:rgba(192,57,43,.04);letter-spacing:-.05em;pointer-events:none;line-height:1}
+
+/* DOSSIER CARDS — clickable + expandable */
+.dossier-card{background:rgba(10,16,32,.95);border:1px solid rgba(192,57,43,.2);border-left:3px solid #c0392b;transition:all .25s ease;cursor:pointer;position:relative;overflow:hidden}
+.dossier-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(192,57,43,.6),transparent);transform:translateX(-100%);transition:transform .4s ease}
+.dossier-card:hover{border-color:rgba(192,57,43,.6);background:rgba(20,8,8,.98);box-shadow:0 0 20px rgba(192,57,43,.1)}
+.dossier-card:hover::after{transform:translateX(100%)}
+.dossier-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dossier-expand{max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,padding .3s ease;opacity:0;padding-top:0}
+.dossier-expand.open{max-height:1000px;opacity:1;padding-top:12px}
+.expand-icon{transition:transform .3s ease;font-size:.7rem;color:#4a6080;flex-shrink:0;margin-top:4px}
+.dossier-card.expanded .expand-icon{transform:rotate(180deg)}
+
+/* OPERATIVE CARDS */
+.op-card{background:rgba(10,16,32,.9);border:1px solid rgba(0,255,65,.12);transition:all .3s ease;position:relative;cursor:pointer}
+.op-card:hover{border-color:rgba(0,255,65,.35);box-shadow:0 0 20px rgba(0,255,65,.06)}
+.op-avatar{width:80px;height:80px;background:#0d1628;border:2px solid rgba(0,255,65,.2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+.op-avatar::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(0,255,65,.04) 4px,rgba(0,255,65,.04) 5px)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#0a1020;border:1px solid rgba(192,57,43,.4);border-top:3px solid #c0392b;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;transform:translateY(20px);transition:transform .3s ease}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-box::-webkit-scrollbar{width:3px}
+.modal-box::-webkit-scrollbar-thumb{background:#c0392b}
+
+/* TERMINAL */
+.terminal-block{background:#000a04;border:1px solid rgba(0,255,65,.2);font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:1rem;line-height:1.8;position:relative}
+.terminal-block::before{content:'● LIVE INTERCEPT — CLASSIFIED CHANNEL 7';position:absolute;top:-10px;left:12px;background:#000a04;padding:0 8px;font-size:.6rem;color:rgba(0,255,65,.5);letter-spacing:.1em}
+.t-green{color:#00ff41}.t-red{color:#c0392b}.t-yellow{color:#f1c40f}.t-gray{color:#4a6080}.t-white{color:#e0e8f0}
+.redact{background:#111;color:transparent;border-radius:2px;display:inline-block;user-select:none}
+.classif-banner{background:repeating-linear-gradient(45deg,#c0392b,#c0392b 10px,#8b0000 10px,#8b0000 20px)}
+.threat-bar{height:6px;background:#0a1020;overflow:hidden;position:relative}
+.threat-fill{height:100%;background:linear-gradient(90deg,#c0392b,#e74c3c);position:relative}
+.threat-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:20px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3))}
+.map-cell{border:1px solid rgba(0,255,65,.08);aspect-ratio:1;background:rgba(0,0,0,.3);transition:background .2s}
+.map-cell.hot{background:rgba(192,57,43,.25);border-color:rgba(192,57,43,.4)}
+.map-cell.warm{background:rgba(230,126,34,.15);border-color:rgba(230,126,34,.3)}
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(192,57,43,.4),transparent)}
+#binary-rain{z-index:0!important}
+.section-label{font-size:.6rem;letter-spacing:.25em;color:#4a6080;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.section-label::before,.section-label::after{content:'';flex:1;height:1px;background:rgba(74,96,128,.3)}
+::-webkit-scrollbar-track{background:#030508}
+::-webkit-scrollbar-thumb{background:#c0392b;border-radius:0}
+
+/* HIERARCHY */
+.hier-node{background:rgba(10,16,32,.95);border:1px solid rgba(192,57,43,.25);padding:10px 16px;text-align:center;position:relative;min-width:120px}
+.hier-connector{width:2px;height:24px;background:rgba(192,57,43,.35);margin:0 auto}
+.hier-connector-h{height:2px;background:rgba(192,57,43,.35);flex:1}
+.hier-row{display:flex;justify-content:center;gap:0;align-items:flex-start}
+.hier-branch{display:flex;flex-direction:column;align-items:center}
+
+/* PROJECT CARDS */
+.proj-card{background:rgba(10,16,32,.9);border:1px solid rgba(74,96,128,.2);border-left:3px solid;padding:16px;cursor:pointer;transition:all .25s}
+.proj-card:hover{background:rgba(18,24,40,.98)}
+.proj-card.court{border-left-color:#c0392b}
+.proj-card.moyen{border-left-color:#f1c40f}
+.proj-card.long{border-left-color:#00ff41}
+.proj-expand{max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease;opacity:0}
+.proj-expand.open{max-height:600px;opacity:1}
+
+/* ARMURERIE TABLE */
+.armoury-table{width:100%;border-collapse:collapse;font-size:.68rem}
+.armoury-table th{text-align:left;padding:8px 10px;font-size:.55rem;letter-spacing:.18em;color:#4a6080;border-bottom:1px solid rgba(230,126,34,.3);text-transform:uppercase;white-space:nowrap}
+.armoury-table td{padding:9px 10px;border-bottom:1px solid rgba(74,96,128,.12);vertical-align:top}
+.armoury-row{transition:background .2s}
+.armoury-row:hover{background:rgba(230,126,34,.05)}
+.tx-badge{display:inline-block;padding:1px 8px;font-size:.55rem;letter-spacing:.1em;border:1px solid}
+
+/* BOOT / HACK INTRO */
+#boot-screen{position:fixed;inset:0;z-index:10000;background:#020304;background-image:radial-gradient(ellipse at 50% 40%,rgba(0,255,65,.05),transparent 60%);display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'JetBrains Mono',monospace;padding:24px;text-align:center;transition:opacity .7s ease}
+#boot-screen.gone{opacity:0;pointer-events:none}
+#boot-inner{max-width:680px;width:100%}
+#boot-logo{font-family:'Oswald',sans-serif;color:#c0392b;font-weight:700;letter-spacing:.32em;font-size:clamp(1.3rem,4.5vw,2.4rem);margin-bottom:6px}
+#boot-sub{color:#4a6080;font-size:.62rem;letter-spacing:.32em;margin-bottom:26px}
+#boot-terminal{text-align:left;font-size:.72rem;line-height:1.95;min-height:210px;color:#00ff41;text-shadow:0 0 6px rgba(0,255,65,.35)}
+#boot-progress-wrap{height:6px;background:#0a1020;margin-top:18px;display:none;border:1px solid rgba(0,255,65,.15)}
+#boot-progress{height:100%;width:0;background:linear-gradient(90deg,#00ff41,#27ae60);transition:width .3s}
+#boot-status{margin-top:16px;font-family:'Oswald',sans-serif;letter-spacing:.25em;font-size:1.1rem;min-height:26px;color:#00ff41}
+#boot-prompt{margin-top:30px;color:#00ff41;font-size:.82rem;letter-spacing:.22em}
+@keyframes bootshake{0%,100%{transform:translate(0,0)}15%{transform:translate(-3px,2px)}30%{transform:translate(3px,-2px)}45%{transform:translate(-4px,-1px)}60%{transform:translate(4px,1px)}75%{transform:translate(-2px,2px)}90%{transform:translate(2px,-1px)}}
+@keyframes bootredflash{0%,100%{background-color:#1a0404}50%{background-color:#050203}}
+#boot-screen.alarm{animation:bootshake .32s infinite,bootredflash .9s infinite}
+#boot-screen.alarm #boot-logo{color:#ff2b2b;text-shadow:0 0 12px rgba(255,0,0,.55)}
+.intr-title{font-family:'Oswald',sans-serif;color:#ff2b2b;font-weight:700;letter-spacing:.22em;font-size:clamp(1.3rem,4.5vw,2rem);text-shadow:0 0 16px rgba(255,0,0,.7);margin-bottom:14px;text-align:center}
+.intr-line{color:#ff6060;text-shadow:0 0 6px rgba(255,0,0,.35)}
+.intr-line .intr-val{color:#fff;font-weight:bold}
+
+/* FACTION MAP */
+#faction-map svg{width:100%;height:auto;display:block}
+.fac-zone{cursor:pointer;transition:fill-opacity .2s,filter .2s}
+.fac-zone:hover{fill-opacity:.4!important;filter:brightness(1.3)}
+#map-tooltip{position:absolute;pointer-events:none;z-index:30;background:#060910;border:1px solid rgba(0,255,65,.45);padding:8px 11px;font-size:.62rem;line-height:1.7;opacity:0;transition:opacity .15s ease;min-width:160px;transform:translate(-50%,calc(-100% - 14px));box-shadow:0 0 16px rgba(0,0,0,.6)}
+#map-tooltip.show{opacity:1}
+
+/* VESTIAIRE */
+.tenue-card{background:rgba(10,16,32,.9);border:1px solid rgba(192,57,43,.18);border-top:3px solid #c0392b;transition:all .25s ease;overflow:hidden}
+.tenue-card:hover{border-color:rgba(192,57,43,.5);box-shadow:0 0 22px rgba(192,57,43,.1)}
+.tenue-figure{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.04),transparent 70%),#070b14;padding:14px 0;display:flex;justify-content:center;border-bottom:1px solid rgba(74,96,128,.15)}
+.tenue-figure svg{height:150px;width:auto}
+.tenue-item{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed rgba(74,96,128,.12);font-size:.64rem}
+.tenue-item:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+
+<!-- BOOT / HACK INTRO SCREEN -->
+<div id="boot-screen">
+  <div id="boot-inner">
+    <div id="boot-logo" class="glitch">FBI // CLASSIFIED ARCHIVES</div>
+    <div id="boot-sub">SECURE TERMINAL — SERV ▸ intro wl — CLEARANCE LVL 5</div>
+    <div id="boot-terminal"></div>
+    <div id="boot-progress-wrap"><div id="boot-progress"></div></div>
+    <div id="boot-status"></div>
+    <div id="boot-prompt" class="blink">▶ APPUYEZ SUR UNE TOUCHE POUR INITIER L'ACCÈS</div>
+  </div>
+</div>
+
+<!-- BINARY RAIN CANVAS -->
+<canvas id="binary-rain" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.18"></canvas>
+
+<!-- ALERT TICKER -->
+<div class="alert-bar py-1 px-4">
+  <span class="text-white font-bold mr-4">[URGENT]</span>
+  <span class="alert-scroll">⚠ SECURITY BREACH DETECTED — UNAUTHORIZED ACCESS TO FEDERAL SERVERS — CASE #WL-2026-009 ACTIVE — OPÉRATION BLACKTHORN ESCALATED TO PRIORITY ALPHA — ALL FIELD AGENTS STAND BY — ENCRYPTED CHANNEL COMPROMISED — SUSPECT FACTIONS: NLA / NO LIMIT / PECKERWOODS / EBK HOTBOYS — DO NOT SHARE THIS TRANSMISSION — THIS MESSAGE IS AUTOMATICALLY LOGGED — ⚠ SECURITY BREACH DETECTED —</span>
+</div>
+
+<!-- CLASSIFICATION BANNER -->
+<div class="classif-banner py-0.5 text-center">
+  <span class="text-white font-bold tracking-widest text-xs" style="font-family:'Oswald',sans-serif;letter-spacing:.4em;">██ TOP SECRET // COMPARTMENTED // NOT RELEASABLE TO FOREIGN NATIONALS ██</span>
+</div>
+
+<!-- HEADER -->
+<header class="site-header py-3 px-6">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+    <div class="flex items-center gap-4">
+      <div class="fbi-seal" style="overflow:hidden;padding:6px"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAE0DASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAYEBQcDAf/EADoQAAEDAgMEBwUFCQAAAAAAAAEAAgMEBQcRsgYSNnQTITE1UXOBQUJhkcEiJHGhsRQVMmKCkpSi0f/EABoBAAIDAQEAAAAAAAAAAAAAAAQGAgUIAwf/xAAzEQABAwIBCgQFBQEAAAAAAAABAAIDBAUREiExMzQ1QXFysQYysvATIlKBglFhkdHxof/aAAwDAQACEQMRAD8AwzDfZq0u2agr6ughqamp3nOM7A8NG8QAARkBkAc+3r/BMwsFiz7ktn+Iz/i92XYGbMWpoGX3KEn8dwKxSvPPIZXZ+JWhrLaqNtuhBiaflGOYZzgMSqqo2c2elYekstua0DMlsDWZeoyVJWbDbIztIje2mJ9sVYDqJCXcZ7hUm60tsEjm0zYBMWA5Bzy5wzPjkB1eGZ8Vn6tqenlMYcZDnXmt+vVBHVyQR0bCGnDHDAkjTowWoVOHNiePu19fEfGR8cn6bqrKjDWoP2aG+W+oeT1Med0n+0uSEmLDbje2eY7Q5F5L2NJysfslwVFHUytYKcNxIGZzuPPFW1Nhne3zbtRVUMMefW4Pc4+gyV9QYZWuMA1twqqhw7RGGxtPw68z8inwoVI+5TOGY4fZetUvgO0w/M4F/M/1h/1U1u2W2eoAP2e1U5cDmHyt6R3zdmpF3gp3tha+nicG5hubAcuzs8ArFRLiMxH6/RRpppHzDKJP+LpfrXRUlrkEEQb5eA+oIsuX7koAOwUsQ/1ClqJZu5qHlo9IUtDT6x3Mq/tGww9LewWRYycVQ8mzU5JSdcZOKoeTZqckpM9Pqm8gs/XzeVR1u7lCYcN+N7Z5h0lLyYsNuN7Z5jtDlOTyFCUW0x9Q7rcEIQlFabGhC5VDQ7dz+K6rnP7PVE0etHvgqLxNuyT8fUFxs3c1By0ekKUoll7loOWj0hS1yn1juZR1o2GHpb2CyLGTiqHk2anpKTrjJxVDybNT0lJnp9U3kFn6+byqOt3coTFhtxxbPMdocl1MWG3HFs8x2hynJ5ChKLaY+od1uCEISitNjQhc5vd9V0XOb3fVE0mtHvgqLxNuyT8fUFHsnclBy0ekKYoll7koOVj0hS1yn1ruZR1o2GHpb2CyLGTiqHk2anpKTtjJxVDybNT0kpnp9U3kFn6+byqOt3coTFhtxxbPMdocl1MWG3HFs8x2hynJ5ChKLaY+od1uCEISitNjQhc5yBu5kDtXRV15cW9Dke3e+iJo9aPfBUPig4WuQ9PqC7WXuWg5aLSFLUSzdzUPLRaQpa5Tax3Mo+0bDD0t7BZHjJxVBybNT0kp2xk4qg5Nmp6SUz0+qbyCz9fN5VHW7uUJiw244tnmO0OS6mLDbji2eY7Q5Tk8hQlFtMfUO63BCEJRWmxoQoF4APRZ/wA30U9V94OXRf1fRE0euHvgqDxTuuT8fUF2s/c1Dy0ekKUqjY+401z2eopaeVj3MhbHKwHrY9rQCD4fUK2lLYmF8rgxo7XOOQUZ43fFcMM+JXez1tObdE/LGAaOI/QLLcZ6GoF2pbkIy6mfTiIvA6mvDnHI+GYIy8cj4JAW/VV/sETXMqLvbyOxzema75gElL9btfsVCwmOKKqcPdio8j6FwAVxTVEgYGmM5l5bfrJRPq5J46tmDjjhjiQTp0YrIUxYbcb2zzHaHJoqdu9mB9qn2dMrvCSGNv5jNQpcRgw79Bs7QU8o/he47xHya0/mi8t72kZOH8JcbT0tNK1/xw7Ag5g7gf3AWqlCyelxNvDJt6poaGWP2sY1zD6HM/or2ixNtUgaKugq6dxORLCJGj4k9R/JUj7bM0Zs69bpfHdpmzOcWcx/WKe1Bubd4x+qh0G1Wz1dl0F1pwScg2V3RuJ/BymXSaGMROkmjYHZ7u84DPs+ajTRSMmGUCP8XW/XOjq7VIYJQ7y6CPqC/9k=" alt="logo" style="width:100%;height:100%;object-fit:contain"></div>
+      <div>
+        <div class="text-green-400 mb-1" style="font-size:.55rem;letter-spacing:.35em;opacity:.85;">SERV ▸ <span class="text-white font-bold">intro wl</span></div>
+        <div class="text-xs text-red-600 tracking-widest mb-0.5" style="font-family:'Oswald',sans-serif;letter-spacing:.3em;">FEDERAL BUREAU OF INVESTIGATION</div>
+        <div class="text-white font-bold text-sm glitch" style="font-family:'Oswald',sans-serif;letter-spacing:.15em;">CLASSIFIED ARCHIVES — TASKFORCE</div>
+        <div class="text-fbi-muted tracking-wider" style="font-size:.6rem;">INTERNAL USE ONLY · CASE FILE: OD-2026-WL · CLEARANCE LVL 5</div>
+      </div>
+    </div>
+    <div class="flex flex-col items-end gap-2">
+      <div class="flex items-center gap-3 text-xs">
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600 pulse-red inline-block"></span><span class="text-red-500 tracking-wider" style="font-size:.6rem;">LIVE ACCESS</span></span>
+        <span class="text-fbi-muted" style="font-size:.6rem;">SESSION: <span class="text-yellow-400" id="session-id">--------</span></span>
+        <span class="text-fbi-muted" style="font-size:.6rem;">UTC: <span class="text-green-400" id="clock">--:--:--</span></span>
+      </div>
+      <nav class="flex gap-1 flex-wrap justify-end">
+        <span class="nav-item active" data-target="sec-overview" onclick="navScrollTo('sec-overview')">OVERVIEW</span>
+        <span class="nav-item" data-target="sec-ops" onclick="navScrollTo('sec-ops')">FACTIONS</span>
+        <span class="nav-item" data-target="sec-hier" onclick="navScrollTo('sec-hier')">HIÉRARCHIE</span>
+        <span class="nav-item" data-target="sec-projets" onclick="navScrollTo('sec-projets')">PROJETS</span>
+        <span class="nav-item" data-target="sec-operateurs" onclick="navScrollTo('sec-operateurs')">OPÉRATEURS</span>
+        <span class="nav-item" data-target="sec-armurerie" onclick="navScrollTo('sec-armurerie')">ARMURERIE</span>
+        <span class="nav-item" data-target="sec-vestiaire" onclick="navScrollTo('sec-vestiaire')">VESTIAIRE</span>
+        <span class="nav-item" data-target="sec-intercepts" onclick="navScrollTo('sec-intercepts')">INTERCEPTS</span>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section px-6 py-14" id="sec-overview">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row gap-10 items-start">
+      <div class="flex-1 fade-up">
+        <div class="section-label mb-6">THREAT CLASSIFICATION // PRIORITY ALPHA</div>
+        <div class="flex items-start gap-4 mb-6">
+          <div class="stamp stamp-red mt-1">TOP SECRET</div>
+          <div class="stamp stamp-yellow mt-1">EYES ONLY</div>
+        </div>
+        <h1 class="glitch text-white mb-3" style="font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:700;letter-spacing:.08em;line-height:1.05;">NATIONAL<br>LIBERATION<br>ARMY</h1>
+        <div class="text-red-600 text-sm tracking-widest mb-6" style="font-family:'Oswald',sans-serif;letter-spacing:.3em;">[ N.L.A. — CODENAME: HYDRA CELL ]</div>
+        <div class="terminal-block max-w-xl mb-8">
+          <p><span class="t-gray">$</span> <span class="t-green">ACCESSING FEDERAL DATABASE...</span></p>
+          <p><span class="t-gray">$</span> <span class="t-yellow">AUTH_BYPASS:</span> <span class="t-white">SUCCESSFUL — KEY: <span class="redact">██████████████</span></span></p>
+          <p><span class="t-gray">$</span> <span class="t-red">WARNING:</span> <span class="t-white">This session is being monitored</span></p>
+          <p><span class="t-gray">$</span> <span class="t-green">LOADING MASTER FILE... <span class="blink">█</span></span></p>
+        </div>
+        <p class="text-fbi-muted leading-relaxed max-w-lg" style="font-size:.78rem;">Surveillance de <span class="text-yellow-400">4 factions actives</span> sur le serveur <span class="text-green-400">intro wl</span>. Réseau de communication chiffré. Identités des membres en partie <span class="redact">████████████</span>. Dernière activité détectée : <span class="text-red-500">il y a 6 heures</span>.</p>
+      </div>
+      <div class="w-full lg:w-80 space-y-3 fade-up delay-2">
+        <div class="text-fbi-muted mb-4" style="font-size:.6rem;letter-spacing:.3em;">THREAT ASSESSMENT MATRIX // REAL-TIME</div>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-fbi-muted">MENACE OPÉRATIONNELLE</span><span class="text-red-500 font-bold">94%</span></div><div class="threat-bar"><div class="threat-fill" style="width:94%"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-fbi-muted">PENETRATION RÉSEAU</span><span class="text-orange-400 font-bold">71%</span></div><div class="threat-bar"><div class="threat-fill" style="width:71%;background:linear-gradient(90deg,#e67e22,#f39c12)"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-fbi-muted">COUVERTURE RENSEIGNEMENT</span><span class="text-yellow-400 font-bold">48%</span></div><div class="threat-bar"><div class="threat-fill" style="width:48%;background:linear-gradient(90deg,#f1c40f,#f39c12)"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-fbi-muted">NEUTRALISATION AGENTS</span><span class="text-green-400 font-bold">23%</span></div><div class="threat-bar"><div class="threat-fill" style="width:23%;background:linear-gradient(90deg,#00ff41,#27ae60)"></div></div></div>
+        </div>
+        <div class="sep my-4"></div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="text-center p-3 border" style="border-color:rgba(192,57,43,.25)"><div class="text-red-500 text-xl font-bold" style="font-family:'Oswald',sans-serif;">52</div><div class="text-fbi-muted" style="font-size:.55rem;">MEMBRES<br>IDENTIFIÉS</div></div>
+          <div class="text-center p-3 border" style="border-color:rgba(241,196,15,.25)"><div class="text-yellow-400 text-xl font-bold" style="font-family:'Oswald',sans-serif;">4</div><div class="text-fbi-muted" style="font-size:.55rem;">FACTIONS<br>ACTIVES</div></div>
+          <div class="text-center p-3 border" style="border-color:rgba(0,255,65,.15)"><div class="text-green-400 text-xl font-bold" style="font-family:'Oswald',sans-serif;">3</div><div class="text-fbi-muted" style="font-size:.55rem;">AGENTS<br>INFILTRÉS</div></div>
+        </div>
+        <div class="p-3 mt-2" style="background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.3)">
+          <div class="flex items-center gap-2 mb-1"><i class="fas fa-triangle-exclamation text-red-500 text-xs"></i><span class="text-red-500 text-xs font-bold tracking-wider">ALERTE NIVEAU ROUGE</span></div>
+          <p class="text-fbi-muted" style="font-size:.65rem;line-height:1.6;">Activité suspecte détectée sur le serveur. Possible accès non autorisé depuis <span class="text-red-400">IP: <span class="redact">███.██.██.███</span></span>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- DOSSIERS / FACTIONS -->
+<section class="px-6 py-12" id="sec-ops">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label mb-8">DOSSIERS OPÉRATIONNELS // FACTIONS — CLIQUER POUR OUVRIR</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" id="dossiers-grid"></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- HIÉRARCHIE -->
+<section class="px-6 py-12" id="sec-hier" style="background:rgba(0,0,0,.15)">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label mb-10">STRUCTURE HIÉRARCHIQUE // ORGANIGRAMME CLASSIFIÉ</div>
+    <div class="overflow-x-auto pb-4">
+      <div class="flex flex-col items-center" style="min-width:800px">
+        <div class="hier-node" style="border-color:rgba(192,57,43,.6);background:rgba(30,8,8,.9);min-width:200px">
+          <div style="font-size:.55rem;color:#4a6080;letter-spacing:.2em">NIVEAU Ω — COMMANDANT SUPRÊME</div>
+          <div class="text-red-500 font-bold" style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:.1em">ECLIPSE</div>
+          <div style="font-size:.6rem;color:#4a6080"><span class="redact">████████████████</span></div>
+        </div>
+        <div class="hier-connector"></div>
+        <div class="flex gap-0 items-start" style="width:100%">
+          <div style="flex:1;height:2px;background:rgba(192,57,43,.35);align-self:flex-start"></div>
+        </div>
+        <div class="flex justify-around w-full gap-2" style="margin-top:-1px">
+          <div class="flex flex-col items-center flex-1">
+            <div class="hier-connector"></div>
+            <div class="hier-node" style="border-color:rgba(0,255,65,.3);width:100%">
+              <div style="font-size:.5rem;color:#4a6080;letter-spacing:.15em">DIRECTEUR — RENSEIGNEMENT</div>
+              <div class="text-green-400 font-bold" style="font-family:'Oswald',sans-serif;font-size:.9rem;">ORACLE</div>
+              <div style="font-size:.55rem;color:#4a6080">CELLULE INTEL</div>
+            </div>
+            <div class="hier-connector"></div>
+            <div class="flex gap-2">
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">ANALYSTE</div><div class="text-white font-bold">CIPHER</div></div>
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">TERRAIN</div><div class="text-white font-bold">LYNX</div></div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center flex-1">
+            <div class="hier-connector"></div>
+            <div class="hier-node" style="border-color:rgba(192,57,43,.4);width:100%">
+              <div style="font-size:.5rem;color:#4a6080;letter-spacing:.15em">DIRECTEUR — OPÉRATIONS</div>
+              <div class="text-red-400 font-bold" style="font-family:'Oswald',sans-serif;font-size:.9rem;">SERPENT</div>
+              <div style="font-size:.55rem;color:#4a6080">INFILTRATION / TERRAIN</div>
+            </div>
+            <div class="hier-connector"></div>
+            <div class="flex gap-2">
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">UNITÉ A</div><div class="text-white font-bold">VIPER</div></div>
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">UNITÉ B</div><div class="text-white font-bold">COBRA</div></div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center flex-1">
+            <div class="hier-connector"></div>
+            <div class="hier-node" style="border-color:rgba(168,85,247,.3);width:100%">
+              <div style="font-size:.5rem;color:#4a6080;letter-spacing:.15em">DIRECTEUR — CYBER OPS</div>
+              <div class="text-purple-400 font-bold" style="font-family:'Oswald',sans-serif;font-size:.9rem;">PHANTOM</div>
+              <div style="font-size:.55rem;color:#4a6080">HACKING / RÉSEAU</div>
+            </div>
+            <div class="hier-connector"></div>
+            <div class="flex gap-2">
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">EXPLOIT</div><div class="text-white font-bold">GHOST</div></div>
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">RÉSEAU</div><div class="text-white font-bold">WIRE</div></div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center flex-1">
+            <div class="hier-connector"></div>
+            <div class="hier-node" style="border-color:rgba(241,196,15,.3);width:100%">
+              <div style="font-size:.5rem;color:#4a6080;letter-spacing:.15em">DIRECTEUR — LOGISTIQUE</div>
+              <div class="text-yellow-400 font-bold" style="font-family:'Oswald',sans-serif;font-size:.9rem;">MIRAGE</div>
+              <div style="font-size:.55rem;color:#4a6080">FINANCE / TRANSPORT</div>
+            </div>
+            <div class="hier-connector"></div>
+            <div class="flex gap-2">
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">FINANCE</div><div class="text-white font-bold">BROKER</div></div>
+              <div class="hier-node" style="font-size:.6rem;min-width:90px"><div style="color:#4a6080;font-size:.5rem;">TRANSIT</div><div class="text-white font-bold">RUNNER</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-6 mt-8 flex-wrap justify-center" style="font-size:.6rem;">
+          <div class="flex items-center gap-2"><div style="width:12px;height:12px;border:2px solid #c0392b"></div><span class="text-fbi-muted">COMMANDEMENT</span></div>
+          <div class="flex items-center gap-2"><div style="width:12px;height:12px;border:2px solid #00ff41"></div><span class="text-fbi-muted">RENSEIGNEMENT</span></div>
+          <div class="flex items-center gap-2"><div style="width:12px;height:12px;border:2px solid rgba(168,85,247,.5)"></div><span class="text-fbi-muted">CYBER</span></div>
+          <div class="flex items-center gap-2"><div style="width:12px;height:12px;border:2px solid #f1c40f"></div><span class="text-fbi-muted">LOGISTIQUE</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- PROJETS -->
+<section class="px-6 py-12" id="sec-projets">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label mb-8">PLANIFICATION STRATÉGIQUE // PROJETS CLASSIFIÉS</div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-3 mb-4"><div class="w-3 h-3" style="background:#c0392b"></div><span class="text-red-500 font-bold" style="font-family:'Oswald',sans-serif;letter-spacing:.2em;font-size:.85rem;">COURT TERME</span><span class="text-fbi-muted" style="font-size:.6rem;">0–3 MOIS</span></div>
+        <div class="space-y-3" id="proj-court"></div>
+      </div>
+      <div>
+        <div class="flex items-center gap-3 mb-4"><div class="w-3 h-3" style="background:#f1c40f"></div><span class="text-yellow-400 font-bold" style="font-family:'Oswald',sans-serif;letter-spacing:.2em;font-size:.85rem;">MOYEN TERME</span><span class="text-fbi-muted" style="font-size:.6rem;">3–12 MOIS</span></div>
+        <div class="space-y-3" id="proj-moyen"></div>
+      </div>
+      <div>
+        <div class="flex items-center gap-3 mb-4"><div class="w-3 h-3" style="background:#00ff41"></div><span class="text-green-400 font-bold" style="font-family:'Oswald',sans-serif;letter-spacing:.2em;font-size:.85rem;">LONG TERME</span><span class="text-fbi-muted" style="font-size:.6rem;">1–5 ANS</span></div>
+        <div class="space-y-3" id="proj-long"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- OPÉRATEURS -->
+<section class="px-6 py-12" id="sec-operateurs" style="background:rgba(0,0,0,.2)">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label mb-8">OPÉRATEURS IDENTIFIÉS // CLIQUER POUR BACKGROUND COMPLET</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="operateurs-grid"></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ARMURERIE -->
+<section class="px-6 py-12" id="sec-armurerie">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label mb-8">ARMURERIE // REGISTRE DES TRANSACTIONS — SAISIES & FLUX TRACÉS</div>
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 mb-6">
+      <div class="p-4 border" style="border-color:rgba(230,126,34,.25);background:rgba(10,16,32,.8)"><div class="text-orange-400 text-2xl font-bold" style="font-family:'Oswald',sans-serif;">37</div><div class="text-fbi-muted" style="font-size:.6rem;">TRANSACTIONS TRACÉES</div></div>
+      <div class="p-4 border" style="border-color:rgba(192,57,43,.25);background:rgba(10,16,32,.8)"><div class="text-red-500 text-2xl font-bold" style="font-family:'Oswald',sans-serif;">$184K</div><div class="text-fbi-muted" style="font-size:.6rem;">VOLUME ESTIMÉ / 30J</div></div>
+      <div class="p-4 border" style="border-color:rgba(0,255,65,.2);background:rgba(10,16,32,.8)"><div class="text-green-400 text-2xl font-bold" style="font-family:'Oswald',sans-serif;">9</div><div class="text-fbi-muted" style="font-size:.6rem;">LOTS INTERCEPTÉS</div></div>
+      <div class="p-4 border" style="border-color:rgba(241,196,15,.2);background:rgba(10,16,32,.8)"><div class="text-yellow-400 text-2xl font-bold" style="font-family:'Oswald',sans-serif;">5</div><div class="text-fbi-muted" style="font-size:.6rem;">FOURNISSEURS SUSPECTS</div></div>
+    </div>
+    <div class="border overflow-x-auto" style="border-color:rgba(230,126,34,.2);background:rgba(10,16,32,.7)">
+      <table class="armoury-table">
+        <thead>
+          <tr>
+            <th>RÉF</th><th>ARTICLE</th><th>QTÉ</th><th>MONTANT</th><th>VENDEUR</th><th>ACHETEUR</th><th>DATE</th><th>STATUT</th>
+          </tr>
+        </thead>
+        <tbody id="armoury-body"></tbody>
+      </table>
+    </div>
+    <div class="mt-3 p-2 text-xs" style="background:rgba(0,0,0,.3);border-left:2px solid #e67e22;font-size:.6rem;color:#4a6080">
+      <span style="color:#e67e22">■</span> REGISTRE JOURNALISÉ — TOUT MOUVEMENT EST HORODATÉ ET TRACÉ — DONNÉES PARTIELLEMENT <span class="redact">████████</span>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- VESTIAIRE -->
+<section class="px-6 py-12" id="sec-vestiaire" style="background:rgba(0,0,0,.2)">
+  <div class="max-w-7xl mx-auto">
+    <div class="section-label mb-8">VESTIAIRE // TENUES OFFICIELLES — DRESS CODE NLA</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="vestiaire-grid"></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- INTERCEPTS + MAP -->
+<section class="px-6 py-12" id="sec-intercepts">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="fade-up delay-1">
+        <div class="section-label mb-6">INTERCEPTS RÉCENTS // CANAL CHIFFRÉ</div>
+        <div class="terminal-block space-y-2 text-xs" style="min-height:280px">
+          <div><span class="t-gray">[2026-06-09 03:14:22]</span> <span class="t-green">RECV</span> <span class="t-white">NODE:DELTA-7 → NODE:ECHO-3</span></div>
+          <div class="pl-4 t-yellow">"<span class="redact">█████████████████████████████</span>"</div>
+          <div class="pl-4 t-gray">— AUTH: RSA-4096 · STATUS: PARTIELLEMENT DÉCRYPTÉ</div>
+          <div class="mt-2"><span class="t-gray">[2026-06-09 04:02:11]</span> <span class="t-red">ALERT</span> <span class="t-white">NODE:ALPHA-1</span></div>
+          <div class="pl-4 t-red">"MERCURY EST COMPROMIS — PROTOCOLE ZÉRO ACTIVÉ"</div>
+          <div class="pl-4 t-gray">— AUTH: NON VÉRIFIÉ · SOURCE: AGENT DOUBLE</div>
+          <div class="mt-2"><span class="t-gray">[2026-06-09 05:47:33]</span> <span class="t-green">RECV</span> <span class="t-white">NODE:BRAVO-4</span></div>
+          <div class="pl-4 t-yellow">"CONFIRME RDV POINT <span class="redact">█████</span> — J+1 — 23H00 — CODE: NIGHTFALL"</div>
+          <div class="pl-4 t-gray">— AUTH: RSA-4096 · STATUS: VALIDÉ</div>
+          <div class="mt-2"><span class="t-gray">[2026-06-09 06:15:08]</span> <span class="t-red">INTRUSION</span> <span class="t-white">SERVEUR FEDERAL [intro wl]</span></div>
+          <div class="pl-4 t-red">ACCÈS FICHIERS CLASSIFIÉS DEPUIS IP: <span class="redact">██.███.██.███</span></div>
+          <div class="pl-4 t-gray">— AGENT: PHANTOM · DURÉE: 4m32s · DONNÉES: <span class="t-red">47 FICHIERS</span></div>
+          <div class="mt-2"><span class="t-green">$ ATTENTE NOUVEAU MESSAGE<span class="blink">_</span></span></div>
+        </div>
+      </div>
+      <div class="fade-up delay-2">
+        <div class="section-label mb-6">CARTE D'ACTIVITÉ // CONTRÔLE DES ZONES PAR FACTION</div>
+        <div class="p-3 border" style="position:relative;background:rgba(10,16,32,.8);border-color:rgba(0,255,65,.1)">
+          <div id="faction-map"></div>
+          <div id="map-tooltip"></div>
+          <div class="text-fbi-muted text-center mt-2" style="font-size:.55rem;letter-spacing:.18em;opacity:.6">▸ SURVOLEZ UNE ZONE POUR LES DÉTAILS</div>
+        </div>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 mt-3" style="font-size:.6rem">
+          <div class="flex items-center gap-2"><span style="width:11px;height:11px;background:#c0392b;display:inline-block"></span><span class="text-fbi-muted">NLA</span></div>
+          <div class="flex items-center gap-2"><span style="width:11px;height:11px;background:#f1c40f;display:inline-block"></span><span class="text-fbi-muted">NO LIMIT</span></div>
+          <div class="flex items-center gap-2"><span style="width:11px;height:11px;background:#3aa0c8;display:inline-block"></span><span class="text-fbi-muted">PECKERWOODS</span></div>
+          <div class="flex items-center gap-2"><span style="width:11px;height:11px;background:#00ff41;display:inline-block"></span><span class="text-fbi-muted">EBK HOTBOYS</span></div>
+          <div class="flex items-center gap-2"><span style="width:11px;height:11px;background:repeating-linear-gradient(45deg,#e67e22,#e67e22 2px,transparent 2px,transparent 4px);display:inline-block"></span><span class="text-fbi-muted">DISPUTÉ</span></div>
+        </div>
+        <div class="mt-4 space-y-2" id="zone-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- FOOTER -->
+<footer class="px-6 py-8" style="background:#060910;border-top:1px solid rgba(192,57,43,.15)">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      <div><div class="text-red-600 font-bold mb-3" style="font-family:'Oswald',sans-serif;letter-spacing:.2em;font-size:.85rem;">FEDERAL BUREAU OF INVESTIGATION</div><p class="text-fbi-muted" style="font-size:.65rem;line-height:1.8;">Unité Spéciale Taskforce — SERV intro wl<br>Classification : TOP SECRET / SCI<br>Référence : OD-2026-WL-009<br>Autorité : <span class="redact">████████████</span></p></div>
+      <div><div class="text-fbi-muted font-bold mb-3" style="font-size:.7rem;letter-spacing:.2em;">CANAUX SÉCURISÉS</div><div class="space-y-1 text-xs text-fbi-muted"><div>● SIPRNET GATEWAY: <span class="text-green-400">EN LIGNE</span></div><div>● JWICS NODE: <span class="text-green-400">EN LIGNE</span></div><div>● CHANNEL 7 ENCRYPT: <span class="text-red-400">COMPROMIS</span></div><div>● BACKUP RELAY: <span class="text-yellow-400">STANDBY</span></div></div></div>
+      <div><div class="text-fbi-muted font-bold mb-3" style="font-size:.7rem;letter-spacing:.2em;">AVERTISSEMENT LÉGAL</div><p class="text-fbi-muted" style="font-size:.6rem;line-height:1.8;opacity:.6;">L'accès non autorisé à ce système constitue une violation de la loi fédérale. Tout accès est enregistré et peut être utilisé contre vous.</p></div>
+    </div>
+    <div class="sep mb-4"></div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-2">
+      <div class="classif-banner px-4 py-1" style="font-size:.6rem;letter-spacing:.2em"><span class="text-white font-bold">TOP SECRET // COMPARTMENTED // NOFORN</span></div>
+      <div class="text-fbi-muted" style="font-size:.6rem;">SESSION_ID: <span class="text-yellow-400" id="session-id-footer">────────</span> · PAGE CHARGÉE: <span class="text-green-400" id="load-time">--</span></div>
+    </div>
+    <div class="text-center mt-6" style="border-top:1px solid rgba(192,57,43,.12);padding-top:14px">
+      <div class="text-fbi-muted" style="font-size:.7rem;letter-spacing:.25em">RÉALISÉ PAR <span class="text-red-500 font-bold" style="font-family:'Oswald',sans-serif;letter-spacing:.2em">WEREBEU</span></div>
+      <div class="text-green-400" style="font-size:.65rem;letter-spacing:.2em;margin-top:6px;opacity:.85">Merci pour le temps accordé</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ── CLOCK ──
+function updateClock(){const n=new Date();const u=n.toUTCString().match(/(\d{2}:\d{2}:\d{2})/)?.[1]||'--:--:--';document.getElementById('clock').textContent=u;}
+setInterval(updateClock,1000);updateClock();
+const sid=Array.from({length:8},()=>Math.floor(Math.random()*16).toString(16).toUpperCase()).join('');
+document.getElementById('session-id').textContent=sid;
+document.getElementById('session-id-footer').textContent=sid;
+document.getElementById('load-time').textContent=new Date().toUTCString();
+
+// ── NAV SCROLL ──
+function navScrollTo(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const headerH=document.querySelector('.site-header')?.offsetHeight||80;
+  const top=el.getBoundingClientRect().top+window.scrollY-headerH-8;
+  window.scrollTo({top,behavior:'smooth'});
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-target="${id}"]`)?.classList.add('active');
+}
+
+// ── MODAL ──
+function openModal(html){
+  document.getElementById('modal-content').innerHTML=html;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e.target===document.getElementById('modal-overlay')||e.target.classList.contains('modal-close')){
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+// ── DOSSIERS DATA (4 FACTIONS) ──
+const DOSSIERS = [
+  {id:'WL-001',nom:'NATIONAL LIBERATION ARMY',statut:'ACTIF',couleur:'red',prio:'α',type:'TERRAIN',date:'09 JUN 2026',
+   desc:'Faction la plus structurée du serveur. Réseau cellulaire chiffré. Présence confirmée dans le secteur Nord. Coordination avec agents dormants.',
+   detail:`<p>Effectif estimé : <span style="color:#f1c40f">~22 membres actifs sur le serveur</span></p>
+   <p>Territoire : Secteur Nord — <span class="redact">████████</span></p>
+   <p>Leadership : <span style="color:#c0392b">ECLIPSE</span> (commandant), <span style="color:#00ff41">SERPENT</span> (opérations)</p>
+   <p>Niveau de menace : <span style="color:#c0392b">CRITIQUE</span></p>
+
+   <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(192,57,43,.2)">
+     <div style="font-size:.58rem;color:#c0392b;letter-spacing:.22em;margin-bottom:8px">██ DOSSIER HISTORIQUE — BACKGROUND COMPLET</div>
+     <p>La <strong style="color:#e0e8f0">National Liberation Army (NLA)</strong> trouve ses origines dans plusieurs mouvements contestataires apparus à la fin du XXᵉ siècle. Initialement composée de petits groupes militants dispersés, l'organisation se développe autour d'un discours dénonçant la corruption politique, les inégalités sociales et les abus commis par certaines institutions.</p>
+   </div>
+
+   <div style="margin-top:12px">
+     <div style="font-size:.6rem;color:#f1c40f;letter-spacing:.18em;margin-bottom:4px">▸ L'ÂGE D'OR (1990–2010)</div>
+     <p>Croissance rapide : la NLA devient l'un des réseaux clandestins les plus influents. Recrutement très varié — anciens militaires, journalistes indépendants, hackers, militants, syndicalistes. Vaste réseau de cellules réparties dans plusieurs États, chacune autonome mais liée à une direction nationale. Image relativement positive auprès d'une partie de la population qui y voit une force de contestation.</p>
+   </div>
+
+   <div style="margin-top:12px">
+     <div style="font-size:.6rem;color:#c0392b;letter-spacing:.18em;margin-bottom:4px">▸ LES ANNÉES NOIRES (2008–2013)</div>
+     <p>Les autorités fédérales lancent plusieurs opérations d'envergure. Infiltrations et renseignement permettent l'identification et l'arrestation de nombreux responsables. Plus de la moitié des cellules sont démantelées, des centaines de membres disparaissent, plusieurs figures historiques meurent dans des circonstances <span class="redact">██████████</span>. La NLA est alors considérée comme neutralisée.</p>
+   </div>
+
+   <div style="margin-top:12px">
+     <div style="font-size:.6rem;color:#00ff41;letter-spacing:.18em;margin-bottom:4px">▸ LA RENAISSANCE (à partir de 2016)</div>
+     <p>Des survivants reconstruisent le mouvement selon une nouvelle philosophie : éviter toute visibilité excessive et réduire les risques d'infiltration. Abandon des rassemblements de masse au profit de cellules autonomes, d'identités compartimentées et de communications fortement sécurisées. Les membres ne connaissent que quelques contacts directs — organisation bien plus difficile à surveiller.</p>
+   </div>
+
+   <div style="margin-top:12px">
+     <div style="font-size:.6rem;color:#a855f7;letter-spacing:.18em;margin-bottom:4px">▸ LE CONSEIL DES 75</div>
+     <p>La direction actuelle serait assurée par une instance secrète, le <strong style="color:#e0e8f0">Conseil des 75</strong>. La légende interne affirme que seuls <span style="color:#f1c40f">quinze dirigeants</span> y siègent réellement, chacun portant un numéro symbolique hérité des fondateurs. Le Conseil définirait les orientations stratégiques, les alliances extérieures et les opérations nationales les plus sensibles.</p>
+   </div>
+
+   <div style="margin-top:12px">
+     <div style="font-size:.6rem;color:#e67e22;letter-spacing:.18em;margin-bottom:4px">▸ EXPANSION & CONTROVERSES</div>
+     <p>Problème récurrent : le financement. Certaines factions choisissent de collaborer avec des réseaux criminels près de la frontière sud — fonds, matériel et soutien logistique en échange de protection, renseignement et sécurisation de routes. Cette évolution provoque une crise interne : « mal nécessaire » pour les uns, « trahison des principes fondateurs » pour les autres.</p>
+   </div>
+
+   <div style="margin-top:12px">
+     <div style="font-size:.6rem;color:#c0392b;letter-spacing:.18em;margin-bottom:4px">▸ LES BRANCHES RÉGIONALES</div>
+     <p>Le <strong style="color:#e0e8f0">Front Latino</strong> défend les intérêts des communautés latino-américaines et joue un rôle majeur dans le recrutement et l'implantation locale.</p>
+     <p style="margin-top:6px">La division la plus puissante reste celle de <strong style="color:#e0e8f0">San Andreas</strong>, surnommée <span style="color:#c0392b">« Le Bastion Noir »</span> — près d'un tiers des effectifs. Dirigée par un personnage énigmatique connu sous le nom de <span style="color:#f1c40f">Marquis</span>, dont l'identité réelle reste <span class="redact">████████</span>. La force la mieux équipée, la mieux financée et la plus secrète de la NLA ; certains la considèrent comme le véritable centre de pouvoir du mouvement.</p>
+   </div>`},
+  {id:'WL-002',nom:'NO LIMIT',statut:'EN COURS',couleur:'yellow',prio:'β',type:'TRAFIC',date:'08 JUN 2026',
+   desc:'Faction spécialisée dans le transit et la distribution. Forte mobilité, réseau de véhicules. Rivalité documentée avec les EBK HOTBOYS.',
+   detail:`<p>Effectif estimé : <span style="color:#f1c40f">~14 membres</span></p>
+   <p>Territoire : Routes de transit — <span class="redact">████████</span></p>
+   <p>Activité principale : Transport clandestin, distribution, marché parallèle.</p>
+   <p class="mt-2">Logistique : <span style="color:#e67e22">RUNNER</span> · Finances : <span style="color:#f1c40f">BROKER</span></p>
+   <p>Rivalités actives : <span style="color:#c0392b">EBK HOTBOYS</span> (conflit territorial)</p>
+   <p>Statut surveillance : <span style="color:#f1c40f">EN COURS — 71%</span></p>`},
+  {id:'WL-003',nom:'PECKERWOODS',statut:'URGENT',couleur:'red',prio:'α',type:'TERRAIN',date:'09 JUN 2026',
+   desc:'Faction fermée et difficile à infiltrer. Code interne strict. Activité concentrée sur un territoire restreint mais fortement défendu.',
+   detail:`<p>Effectif estimé : <span style="color:#f1c40f">~10 membres</span></p>
+   <p>Territoire : Zone isolée — <span class="redact">██████████</span></p>
+   <p>Activité principale : Contrôle de zone, intimidation, marché parallèle.</p>
+   <p class="mt-2">Particularité : cellule très fermée — <span style="color:#c0392b">aucun agent infiltré à ce jour</span></p>
+   <p>Méthode de surveillance : périmètre + informateurs externes</p>
+   <p>Priorité d'infiltration : <span style="color:#c0392b">HAUTE</span></p>`},
+  {id:'WL-004',nom:'EBK HOTBOYS',statut:'ACTIF',couleur:'red',prio:'α',type:'TRAFIC',date:'07 JUN 2026',
+   desc:'Faction jeune et très active. Forte présence en zone urbaine. Activité commerciale intense, dont mouvements signalés à l\'armurerie.',
+   detail:`<p>Effectif estimé : <span style="color:#f1c40f">~16 membres</span></p>
+   <p>Territoire : Zone urbaine Sud — <span class="redact">████████</span></p>
+   <p>Activité principale : Marché parallèle, transactions fréquentes, contrôle de blocs.</p>
+   <p class="mt-2">Rivalités actives : <span style="color:#c0392b">NO LIMIT</span></p>
+   <p>Lien armurerie : <span style="color:#e67e22">mouvements fréquents — voir REGISTRE</span></p>
+   <p>Statut surveillance : <span style="color:#c0392b">ACTIVE</span></p>`},
+];
+
+function renderDossiers(){
+  const grid=document.getElementById('dossiers-grid');
+  DOSSIERS.forEach((d,i)=>{
+    const col={red:'#c0392b',yellow:'#f1c40f',green:'#00ff41'}[d.couleur]||'#c0392b';
+    const stampCol=d.statut==='FERMÉ'?'stamp-green':d.statut==='URGENT'||d.statut==='ACTIF'?'stamp-red':'stamp-yellow';
+    const card=document.createElement('div');
+    card.className='dossier-card fade-up';
+    card.style.animationDelay=(i*0.08)+'s';
+    card.innerHTML=`
+    <div class="p-5">
+      <div class="dossier-header mb-3">
+        <div>
+          <div style="font-size:.58rem;letter-spacing:.2em;color:#4a6080;margin-bottom:4px">DOSSIER #${d.id}</div>
+          <h3 class="text-white font-bold" style="font-family:'Oswald',sans-serif;font-size:1.05rem;letter-spacing:.08em">${d.nom}</h3>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+          <div class="stamp ${stampCol}" style="transform:rotate(4deg);font-size:.6rem">${d.statut}</div>
+          <i class="fas fa-chevron-down expand-icon"></i>
+        </div>
+      </div>
+      <p class="text-fbi-muted leading-relaxed mb-3" style="font-size:.72rem">${d.desc}</p>
+      <div class="flex items-center justify-between">
+        <div class="flex gap-2">
+          <span class="px-2 py-0.5 border text-xs" style="border-color:${col}44;color:${col};font-size:.6rem">PRIORITÉ ${d.prio}</span>
+          <span class="px-2 py-0.5 border text-fbi-muted text-xs" style="border-color:rgba(74,96,128,.3);font-size:.6rem">${d.type}</span>
+        </div>
+        <span class="text-fbi-muted" style="font-size:.6rem">MAJ: <span style="color:#f1c40f">${d.date}</span></span>
+      </div>
+      <div class="dossier-expand">
+        <div class="sep my-3"></div>
+        <div class="space-y-1 text-xs" style="color:#a8c4d8;line-height:1.9;font-size:.72rem">${d.detail}</div>
+        <div class="mt-3 p-2 text-xs" style="background:rgba(0,0,0,.3);border-left:2px solid ${col};font-size:.6rem;color:#4a6080">
+          <span style="color:${col}">■</span> ACCÈS JOURNALISÉ — SESSION ${sid} — ${new Date().toUTCString()}
+        </div>
+      </div>
+    </div>`;
+    card.addEventListener('click',()=>{
+      const exp=card.querySelector('.dossier-expand');
+      const isOpen=exp.classList.contains('open');
+      document.querySelectorAll('.dossier-expand.open').forEach(e=>{e.classList.remove('open');e.closest('.dossier-card').classList.remove('expanded');});
+      if(!isOpen){exp.classList.add('open');card.classList.add('expanded');}
+    });
+    grid.appendChild(card);
+  });
+}
+
+// ── PROJETS DATA ──
+const PROJETS = {
+  court:[
+    {code:'CT — 0–3 MOIS',titre:'OBJECTIFS',
+     desc:`<div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#c0392b">▸</span><span>Attribuer à chaque membre un rôle ou un pôle de responsabilité afin de mieux répartir les tâches.</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#c0392b">▸</span><span>Investir dans des véhicules & logements.</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#c0392b">▸</span><span>Développer des contacts légaux / illégaux.</span></div>
+     <div style="display:flex;gap:8px"><span style="color:#c0392b">▸</span><span>Consolider les ressources financières, matérielles et logistiques de l'organisation.</span></div>`,
+     detail:'Responsable : Conseil des 75 · Statut : EN COURS'},
+  ],
+  moyen:[
+    {code:'MT — 3–12 MOIS',titre:'OBJECTIFS',
+     desc:`<div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#f1c40f">▸</span><span>Étendre l'influence de la NLA au sein des institutions publiques, syndicales et communautaires.</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#f1c40f">▸</span><span>Renforcer le soutien populaire autour des idéaux du mouvement (organiser des manifestations).</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#f1c40f">▸</span><span>Remettre en question la légitimité des institutions perçues comme corrompues ou déconnectées des citoyens.</span></div>
+     <div style="display:flex;gap:8px"><span style="color:#f1c40f">▸</span><span>Mettre la main sur une ou plusieurs entreprises.</span></div>`,
+     detail:'Responsable : Conseil des 75 · Statut : PLANIFIÉ'},
+  ],
+  long:[
+    {code:'LT — 1–5 ANS',titre:'OBJECTIFS',
+     desc:`<div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#00ff41">▸</span><span>Organiser des opérations coup de poing.</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#00ff41">▸</span><span>Limiter durablement les abus de pouvoir au sein des institutions.</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#00ff41">▸</span><span>Influencer la politique de la ville (corruption, intimidation).</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#00ff41">▸</span><span>Assurer une influence durable de la NLA dans la société américaine.</span></div>
+     <div style="display:flex;gap:8px;margin-bottom:6px"><span style="color:#00ff41">▸</span><span>Laisser une empreinte durable dans le lore du serveur (guerre historique, morts RP, héritage...).</span></div>
+     <div style="display:flex;gap:8px"><span style="color:#00ff41">▸</span><span>Favoriser une meilleure représentation des minorités et des populations marginalisées.</span></div>`,
+     detail:'Responsable : Conseil des 75 · Statut : VISION LONG TERME'},
+  ]
+};
+
+function renderProjets(){
+  Object.entries(PROJETS).forEach(([type,projs])=>{
+    const container=document.getElementById(`proj-${type}`);
+    const col={court:'#c0392b',moyen:'#f1c40f',long:'#00ff41'}[type];
+    projs.forEach((p)=>{
+      const el=document.createElement('div');
+      el.className=`proj-card ${type}`;
+      el.innerHTML=`
+      <div class="flex justify-between items-start gap-2">
+        <div>
+          <div style="font-size:.55rem;color:#4a6080;letter-spacing:.2em;margin-bottom:3px">${p.code}</div>
+          <div class="font-bold text-white" style="font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:.06em">${p.titre}</div>
+        </div>
+        <i class="fas fa-chevron-down" style="color:#4a6080;font-size:.65rem;flex-shrink:0;margin-top:4px;transition:transform .3s"></i>
+      </div>
+      <p class="text-fbi-muted mt-2" style="font-size:.68rem;line-height:1.7">${p.desc}</p>
+      <div class="proj-expand mt-0">
+        <div class="sep my-2"></div>
+        <p style="font-size:.65rem;color:#a8c4d8;line-height:1.8">${p.detail}</p>
+      </div>`;
+      el.addEventListener('click',()=>{
+        const exp=el.querySelector('.proj-expand');
+        const icon=el.querySelector('.fa-chevron-down');
+        const isOpen=exp.classList.contains('open');
+        document.querySelectorAll('.proj-expand.open').forEach(e=>{
+          e.classList.remove('open');
+          e.closest('.proj-card').querySelector('.fa-chevron-down').style.transform='rotate(0deg)';
+        });
+        if(!isOpen){exp.classList.add('open');icon.style.transform='rotate(180deg)';}
+      });
+      container.appendChild(el);
+    });
+  });
+}
+
+// ── OPERATEURS DATA (13 — +1 ajouté: TALON) ──
+const OPERATEURS = [
+  {code:'ECLIPSE',dossier:'WL-0012',icon:'fa-user-secret',iconColor:'#c0392b',role:'COMMANDANT SUPRÊME',statut:'EN FUITE',statutCol:'#c0392b',zone:'<span class="redact">██████████████</span>',risque:'EXTRÊME',risqueCol:'#c0392b',
+   bg:{nom:'<span class="redact">████████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">████████████</span>',
+    formation:'Ancien officier — <span class="redact">████████████████</span>. Formation en renseignement. Déserteur en <span class="redact">████</span>.',
+    historique:'Fondateur présumé de la NLA. A coordonné plus de 30 opérations clandestines confirmées. Responsable de la structure cellulaire actuelle. Recherché par <span style="color:#f1c40f">14 juridictions</span>.',
+    connexions:'Liens confirmés avec : PHANTOM, SERPENT, ORACLE. Contacts présumés avec <span class="redact">████████████████████</span>.',
+    danger:'Formé au combat rapproché. Expert en contre-surveillance. Considéré comme extrêmement dangereux et imprévisible.',
+    tags:['FONDATEUR','DÉSERTEUR','HVT','14 MANDATS']}},
+  {code:'PHANTOM',dossier:'WL-0024',icon:'fa-ghost',iconColor:'#a855f7',role:'DIRECTEUR CYBER OPS',statut:'SURVEILLANCE',statutCol:'#f1c40f',zone:'SECTEUR 7-G',risque:'ÉLEVÉ',risqueCol:'#e67e22',
+   bg:{nom:'<span class="redact">████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">███████████</span>',
+    formation:'Diplômé en cryptographie et sécurité informatique — Université <span class="redact">████████████</span>.',
+    historique:'Responsable du piratage des serveurs (06 JUN 2026, 47 fichiers exfiltrés). Auteur de 12 intrusions confirmées. Développeur du malware <span style="color:#a855f7">SHADOWNET v4</span>.',
+    connexions:'Recruté par ECLIPSE. Coordonne GHOST et WIRE. Contact présumé avec groupes hackeurs <span class="redact">████████████████</span>.',
+    danger:'Peut compromettre systèmes classifiés à distance. Identité numérique quasi-introuvable. Sous surveillance depuis <span style="color:#f1c40f">34 jours</span>.',
+    tags:['CYBER','ESPIONNAGE','PIRATAGE','HACKER']}},
+  {code:'SERPENT',dossier:'WL-0031',icon:'fa-eye',iconColor:'#f1c40f',role:'DIRECTEUR OPÉRATIONS',statut:'SOUS COUVERTURE',statutCol:'#f1c40f',zone:'<span class="redact">████████</span>',risque:'MODÉRÉ',risqueCol:'#f1c40f',
+   bg:{nom:'<span class="redact">█████████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">██████████</span>',
+    formation:'Ex-agent de renseignement. Spécialiste infiltration et surveillance.',
+    historique:'Responsable de l\'infiltration de 3 cellules. A permis à la NLA d\'anticiper 7 opérations adverses. Sous identité <span class="redact">████████████████████████</span>.',
+    connexions:'Interface principale avec les unités terrain VIPER et COBRA. Lien direct avec ECLIPSE.',
+    danger:'Connaissance des protocoles fédéraux. Peut identifier agents en civil. Très entraîné à l\'évasion.',
+    tags:['TURNCOAT','INFILTRATION','COUVERTURE ACTIVE']}},
+  {code:'ORACLE',dossier:'WL-0047',icon:'fa-brain',iconColor:'#00ff41',role:'DIRECTEUR RENSEIGNEMENT',statut:'ACTIF — INFILTRÉ',statutCol:'#00ff41',zone:'CELLULE CENTRALE',risque:'FAIBLE',risqueCol:'#4a6080',
+   bg:{nom:'<span class="redact">██████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">████████████</span>',
+    formation:'Analyste stratégique senior. Formation en analyse prédictive.',
+    historique:'Principal responsable des évaluations de menace. A prédit 9 interventions adverses. Actuellement <span style="color:#00ff41">agent double confirmé</span>.',
+    connexions:'Accès au conseil de direction. Gère CIPHER et LYNX. Rapport hebdomadaire chiffré transmis à <span class="redact">████████████</span>.',
+    danger:'Risque faible — actif comme source. Couverture intacte. Valeur opérationnelle : <span style="color:#00ff41">CRITIQUE</span>.',
+    tags:['AGENT DOUBLE','SOURCE ACTIVE','HAUTE VALEUR']}},
+  {code:'MIRAGE',dossier:'WL-0058',icon:'fa-money-bill-wave',iconColor:'#f1c40f',role:'DIRECTEUR LOGISTIQUE',statut:'SURVEILLANCE',statutCol:'#f1c40f',zone:'<span class="redact">█████████</span>',risque:'ÉLEVÉ',risqueCol:'#e67e22',
+   bg:{nom:'<span class="redact">████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">█████████████</span>',
+    formation:'Ancien banquier d\'investissement. Expert en structures offshore.',
+    historique:'Gère un réseau de 23 sociétés écrans dans <span style="color:#f1c40f">8 juridictions</span>. A traité plus de <span style="color:#f1c40f">$14M</span>.',
+    connexions:'Interface avec ECLIPSE pour les finances. Coordonne BROKER et RUNNER.',
+    danger:'Financement de l\'ensemble des opérations. Neutralisation = paralysie logistique à 80%.',
+    tags:['FINANCEMENT','OFFSHORE','FUGITIF']}},
+  {code:'CIPHER',dossier:'WL-0063',icon:'fa-lock',iconColor:'#00ff41',role:'ANALYSTE CRYPTOGRAPHIE',statut:'ACTIF',statutCol:'#c0392b',zone:'<span class="redact">███████</span>',risque:'MODÉRÉ',risqueCol:'#f1c40f',
+   bg:{nom:'<span class="redact">████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">█████████</span>',
+    formation:'Doctorat en mathématiques appliquées et cryptologie.',
+    historique:'Responsable du protocole de communication chiffré. A développé <span style="color:#00ff41">CIPHER-X</span>. Intercepté une seule fois — relâché faute de preuves.',
+    connexions:'Travaille sous les ordres de ORACLE. Contact avec PHANTOM pour les aspects réseau.',
+    danger:'La neutralisation rendrait les communications vulnérables pendant 2–4 semaines.',
+    tags:['CRYPTOGRAPHIE','DÉVELOPPEUR','CIBLE PRIORITAIRE']}},
+  {code:'VIPER',dossier:'WL-0071',icon:'fa-skull',iconColor:'#c0392b',role:'CHEF UNITÉ A — TERRAIN',statut:'RECHERCHÉ',statutCol:'#c0392b',zone:'<span class="redact">██████████</span>',risque:'EXTRÊME',risqueCol:'#c0392b',
+   bg:{nom:'<span class="redact">██████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">████████████</span>',
+    formation:'Ancien combattant — opéré dans <span class="redact">█████████</span>. Formation avancée dans 3 zones différentes.',
+    historique:'Responsable direct de 6 opérations confirmées. Recherché — mandat d\'arrêt international actif.',
+    connexions:'Sous commandement de SERPENT. Dirige une unité de 8 opérateurs.',
+    danger:'EXTRÊMEMENT DANGEREUX. Ne pas approcher sans soutien tactique.',
+    tags:['VIOLENCE','MANDAT INTERNATIONAL','NE PAS APPROCHER']}},
+  {code:'GHOST',dossier:'WL-0079',icon:'fa-wifi',iconColor:'#a855f7',role:'SPÉCIALISTE INTRUSION',statut:'ACTIF',statutCol:'#c0392b',zone:'<span class="redact">███████</span>',risque:'ÉLEVÉ',risqueCol:'#e67e22',
+   bg:{nom:'<span class="redact">████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">███████████████</span>',
+    formation:'Autodidacte en sécurité informatique. Recruté par PHANTOM.',
+    historique:'Responsable de 8 intrusions dans des infrastructures critiques. Spécialiste des exploits zero-day.',
+    connexions:'Sous commandement de PHANTOM. Collabore avec WIRE. Alias darknet : <span style="color:#a855f7">GH0ST_N3T</span>.',
+    danger:'Peut compromettre systèmes critiques. Trace numérique quasi nulle.',
+    tags:['ZERO-DAY','INFRASTRUCTURE','DARKNET']}},
+  {code:'LYNX',dossier:'WL-0084',icon:'fa-binoculars',iconColor:'#00ff41',role:'AGENT DE TERRAIN',statut:'SOUS COUVERTURE',statutCol:'#f1c40f',zone:'<span class="redact">█████████</span>',risque:'MODÉRÉ',risqueCol:'#f1c40f',
+   bg:{nom:'<span class="redact">████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">███████████</span>',
+    formation:'Couverture professionnelle solide. Formation en surveillance et contre-surveillance.',
+    historique:'Effectue des reconnaissances préopérationnelles. A documenté les mouvements de <span style="color:#f1c40f">3 cibles</span>.',
+    connexions:'Rapporte directement à ORACLE. Fournit renseignements à SERPENT avant chaque opération.',
+    danger:'Difficile à identifier. Risque augmentera si NIGHTFALL révèle son identité.',
+    tags:['SURVEILLANCE','COUVERTURE','RECONNAISSANCE']}},
+  {code:'RUNNER',dossier:'WL-0091',icon:'fa-car',iconColor:'#e67e22',role:'LOGISTIQUE TRANSIT',statut:'ACTIF',statutCol:'#c0392b',zone:'<span class="redact">████████████</span>',risque:'MODÉRÉ',risqueCol:'#f1c40f',
+   bg:{nom:'<span class="redact">████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">██████████████</span>',
+    formation:'Ancien chauffeur de convoi. Connaissance des routes secondaires dans <span class="redact">████</span> régions.',
+    historique:'Responsable du transport de matériel et personnes. A facilité <span style="color:#e67e22">23 transits</span> confirmés.',
+    connexions:'Sous commandement de MIRAGE. Interface avec VIPER pour les opérations urgentes.',
+    danger:'Connaissance des itinéraires d\'exfiltration. Neutralisation perturberait la logistique.',
+    tags:['TRANSIT','FRONTIÈRES','LOGISTIQUE']}},
+  {code:'BROKER',dossier:'WL-0098',icon:'fa-briefcase',iconColor:'#f1c40f',role:'GESTIONNAIRE FINANCES',statut:'SURVEILLANCE',statutCol:'#f1c40f',zone:'<span class="redact">███████████</span>',risque:'ÉLEVÉ',risqueCol:'#e67e22',
+   bg:{nom:'<span class="redact">██████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">████████████</span>',
+    formation:'Expert-comptable certifié. Spécialiste crypto-monnaies. Double identité confirmée.',
+    historique:'Gère les flux en crypto via un réseau de wallets fractionnés. A converti <span style="color:#f1c40f">$8.7M</span> en actifs non traçables.',
+    connexions:'Rapporte à MIRAGE. Contact avec exchanges crypto dans <span class="redact">███████</span>.',
+    danger:'Coupe le lien financier. Neutralisation critique pour la suite.',
+    tags:['CRYPTO','OFFSHORE','FINANCEMENT']}},
+  {code:'WIRE',dossier:'WL-0103',icon:'fa-network-wired',iconColor:'#a855f7',role:'INGÉNIEUR RÉSEAU',statut:'ACTIF',statutCol:'#c0392b',zone:'<span class="redact">████████</span>',risque:'ÉLEVÉ',risqueCol:'#e67e22',
+   bg:{nom:'<span class="redact">████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">████████████████</span>',
+    formation:'Ingénieur télécom. Expertise en routage anonyme et réseaux maillés.',
+    historique:'Architecte de l\'infrastructure réseau. Maintient les nœuds DELTA-7, ECHO-3, ALPHA-1 et BRAVO-4.',
+    connexions:'Sous commandement de PHANTOM. Collabore avec CIPHER pour les protocoles.',
+    danger:'Infrastructure réseau entière dépend de WIRE. Neutralisation = communications perturbées 72–96h.',
+    tags:['INFRASTRUCTURE','RÉSEAU','TÉLÉCOM']}},
+  {code:'TALON',dossier:'WL-0117',icon:'fa-crosshairs',iconColor:'#e67e22',role:'COURTIER ARMURERIE',statut:'RECHERCHÉ',statutCol:'#c0392b',zone:'<span class="redact">██████████</span>',risque:'ÉLEVÉ',risqueCol:'#e67e22',
+   bg:{nom:'<span class="redact">████████████████████</span>',age:'<span class="redact">██</span> ans',nationalite:'<span class="redact">█████████████</span>',
+    formation:'Profil opaque. A émergé dans les registres lors du traçage de l\'armurerie. Multiples alias confirmés.',
+    historique:'Identifié comme intermédiaire central du <span style="color:#e67e22">REGISTRE ARMURERIE</span>. Apparaît dans la majorité des transactions tracées entre les 4 factions. Pivot logistique présumé entre NO LIMIT et EBK HOTBOYS.',
+    connexions:'Liens transversaux avec MIRAGE, BROKER et RUNNER. Contact présumé avec les 4 factions — position de neutralité commerciale.',
+    danger:'Nœud central du flux d\'armurerie sur le serveur. Sa neutralisation interromprait une large part des transactions tracées.',
+    tags:['ARMURERIE','INTERMÉDIAIRE','MULTI-FACTION','RECHERCHÉ']}},
+];
+
+function renderOperateurs(){
+  const grid=document.getElementById('operateurs-grid');
+  OPERATEURS.forEach((op,i)=>{
+    const card=document.createElement('div');
+    card.className='op-card p-5 flex gap-4 fade-up';
+    card.style.animationDelay=(i*0.06)+'s';
+    card.innerHTML=`
+    <div class="op-avatar flex-shrink-0">
+      <i class="fas ${op.icon} text-3xl relative z-10" style="color:${op.iconColor}"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-1 flex-wrap">
+        <span class="font-bold" style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:.1em;color:${op.iconColor}">${op.code}</span>
+        <span class="stamp" style="transform:none;font-size:.55rem;padding:1px 8px;border-color:${op.iconColor}44;color:${op.iconColor}88">${op.role}</span>
+      </div>
+      <div class="text-fbi-muted text-xs mb-2" style="font-size:.65rem">Dossier: <span style="color:#f1c40f">${op.dossier}</span></div>
+      <div class="space-y-1 text-xs">
+        <div class="flex gap-4"><span class="text-fbi-muted w-20 flex-shrink-0" style="font-size:.65rem">STATUT</span><span style="color:${op.statutCol};font-size:.65rem">● ${op.statut}</span></div>
+        <div class="flex gap-4"><span class="text-fbi-muted w-20 flex-shrink-0" style="font-size:.65rem">ZONE</span><span class="text-white" style="font-size:.65rem">${op.zone}</span></div>
+        <div class="flex gap-4"><span class="text-fbi-muted w-20 flex-shrink-0" style="font-size:.65rem">RISQUE</span><span style="color:${op.risqueCol};font-weight:bold;font-size:.65rem">${op.risque}</span></div>
+      </div>
+    </div>
+    <div class="flex-shrink-0 flex flex-col items-end justify-between">
+      <button class="px-2 py-1 text-xs border" style="border-color:rgba(0,255,65,.3);color:#00ff41;font-size:.6rem;background:rgba(0,255,65,.04);cursor:pointer;white-space:nowrap" onclick="openBg(${i})">
+        <i class="fas fa-folder-open mr-1"></i>BACKGROUND
+      </button>
+    </div>`;
+    card.addEventListener('click',(e)=>{if(!e.target.closest('button'))openBg(i);});
+    grid.appendChild(card);
+  });
+}
+
+function openBg(i){
+  const op=OPERATEURS[i];
+  const bg=op.bg;
+  const tagsHtml=bg.tags.map(t=>`<span style="border:1px solid rgba(192,57,43,.4);color:#c0392b;padding:2px 8px;font-size:.55rem;letter-spacing:.1em">${t}</span>`).join('');
+  openModal(`
+  <div style="padding:0">
+    <div style="background:linear-gradient(90deg,rgba(192,57,43,.15),transparent);padding:16px 20px;border-bottom:1px solid rgba(192,57,43,.2);display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:.55rem;color:#4a6080;letter-spacing:.25em;margin-bottom:4px">DOSSIER CLASSIFIÉ — ACCÈS RESTREINT · ${op.dossier}</div>
+        <div style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:${op.iconColor};letter-spacing:.15em">${op.code}</div>
+        <div style="font-size:.65rem;color:#4a6080;margin-top:2px">${op.role}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <button class="modal-close" onclick="closeModal(event)" style="color:#4a6080;cursor:pointer;font-size:1.2rem;background:none;border:none;line-height:1">✕</button>
+        <div class="stamp stamp-red" style="transform:rotate(3deg);font-size:.6rem">${op.statut}</div>
+      </div>
+    </div>
+    <div style="padding:20px;font-size:.72rem;line-height:1.9;color:#a8c4d8">
+      <div style="background:rgba(0,0,0,.3);border-left:3px solid ${op.iconColor};padding:12px;margin-bottom:16px">
+        <div style="font-size:.6rem;color:#4a6080;letter-spacing:.2em;margin-bottom:8px">DONNÉES BIOGRAPHIQUES</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <div><span style="color:#4a6080">NOM RÉEL :</span><br><span style="color:#e0e8f0">${bg.nom}</span></div>
+          <div><span style="color:#4a6080">ÂGE :</span><br><span style="color:#e0e8f0">${bg.age}</span></div>
+          <div style="grid-column:span 2"><span style="color:#4a6080">NATIONALITÉ :</span> <span style="color:#e0e8f0">${bg.nationalite}</span></div>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:.58rem;color:#4a6080;letter-spacing:.2em;margin-bottom:6px;display:flex;align-items:center;gap:8px"><span>FORMATION & PARCOURS</span><div style="flex:1;height:1px;background:rgba(74,96,128,.3)"></div></div>
+        <p>${bg.formation}</p>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:.58rem;color:#4a6080;letter-spacing:.2em;margin-bottom:6px;display:flex;align-items:center;gap:8px"><span>HISTORIQUE OPÉRATIONNEL</span><div style="flex:1;height:1px;background:rgba(74,96,128,.3)"></div></div>
+        <p>${bg.historique}</p>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:.58rem;color:#4a6080;letter-spacing:.2em;margin-bottom:6px;display:flex;align-items:center;gap:8px"><span>CONNEXIONS IDENTIFIÉES</span><div style="flex:1;height:1px;background:rgba(74,96,128,.3)"></div></div>
+        <p>${bg.connexions}</p>
+      </div>
+      <div style="background:rgba(192,57,43,.07);border:1px solid rgba(192,57,43,.25);padding:12px;margin-bottom:16px">
+        <div style="font-size:.58rem;color:#c0392b;letter-spacing:.2em;margin-bottom:6px">⚠ ÉVALUATION DE MENACE</div>
+        <p style="color:#e0e8f0">${bg.danger}</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">${tagsHtml}</div>
+      <div style="background:rgba(0,0,0,.4);border-top:1px solid rgba(74,96,128,.2);padding:10px;font-size:.6rem;color:#4a6080">
+        <span style="color:#00ff41">■</span> ACCÈS DOSSIER JOURNALISÉ — SESSION ${sid} — AGENT: <span style="color:#f1c40f">ANALYSTE-7</span> — ${new Date().toUTCString()}
+      </div>
+    </div>
+  </div>`);
+}
+
+// ── ARMURERIE DATA ──
+const ARMURERIE = [
+  {ref:'ARM-0412',article:'Lot équipement — caisse <span class="redact">█████</span>',qte:'×3',montant:'$24,000',vendeur:'<span class="redact">████████</span>',acheteur:'EBK HOTBOYS',date:'09 JUN',statut:'TRACÉ',col:'#f1c40f'},
+  {ref:'ARM-0409',article:'Munitions — lot <span class="redact">████</span>',qte:'×12',montant:'$9,500',vendeur:'TALON',acheteur:'NO LIMIT',date:'08 JUN',statut:'TRACÉ',col:'#f1c40f'},
+  {ref:'ARM-0405',article:'Lot matériel — <span class="redact">██████████</span>',qte:'×1',montant:'$41,000',vendeur:'<span class="redact">██████</span>',acheteur:'NATIONAL LIBERATION ARMY',date:'07 JUN',statut:'INTERCEPTÉ',col:'#c0392b'},
+  {ref:'ARM-0398',article:'Équipement tactique — <span class="redact">█████</span>',qte:'×5',montant:'$13,200',vendeur:'TALON',acheteur:'PECKERWOODS',date:'06 JUN',statut:'TRACÉ',col:'#f1c40f'},
+  {ref:'ARM-0391',article:'Lot <span class="redact">████████</span>',qte:'×2',montant:'$18,750',vendeur:'<span class="redact">████████</span>',acheteur:'EBK HOTBOYS',date:'05 JUN',statut:'SAISI',col:'#00ff41'},
+  {ref:'ARM-0388',article:'Munitions — réapprovisionnement',qte:'×20',montant:'$7,300',vendeur:'TALON',acheteur:'NO LIMIT',date:'04 JUN',statut:'TRACÉ',col:'#f1c40f'},
+  {ref:'ARM-0382',article:'Lot équipement — caisse <span class="redact">███</span>',qte:'×4',montant:'$29,400',vendeur:'<span class="redact">██████████</span>',acheteur:'NATIONAL LIBERATION ARMY',date:'03 JUN',statut:'INTERCEPTÉ',col:'#c0392b'},
+  {ref:'ARM-0377',article:'Matériel divers — <span class="redact">█████</span>',qte:'×8',montant:'$6,100',vendeur:'TALON',acheteur:'PECKERWOODS',date:'02 JUN',statut:'TRACÉ',col:'#f1c40f'},
+  {ref:'ARM-0370',article:'Lot <span class="redact">████████████</span>',qte:'×1',montant:'$15,000',vendeur:'<span class="redact">██████</span>',acheteur:'EBK HOTBOYS',date:'01 JUN',statut:'SAISI',col:'#00ff41'},
+];
+
+function renderArmurerie(){
+  const body=document.getElementById('armoury-body');
+  ARMURERIE.forEach(t=>{
+    const tr=document.createElement('tr');
+    tr.className='armoury-row';
+    tr.innerHTML=`
+      <td style="color:#4a6080;letter-spacing:.1em">${t.ref}</td>
+      <td style="color:#e0e8f0">${t.article}</td>
+      <td style="color:#a8c4d8">${t.qte}</td>
+      <td style="color:#e67e22;font-weight:bold">${t.montant}</td>
+      <td style="color:#a8c4d8">${t.vendeur}</td>
+      <td style="color:#f1c40f">${t.acheteur}</td>
+      <td style="color:#4a6080;white-space:nowrap">${t.date}</td>
+      <td><span class="tx-badge" style="border-color:${t.col}66;color:${t.col}">${t.statut}</span></td>`;
+    body.appendChild(tr);
+  });
+}
+
+// ── FACTION MAP ──
+function renderMap(){
+  const zones=[
+    {id:'no', name:'SECTEUR NORD', faction:'NLA', col:'#c0392b', inc:12, ctrl:'CONTRÔLE FERME', pts:'8,10 192,10 192,150 8,150', cx:100, cy:80, dots:[[55,50],[150,115],[95,95]]},
+    {id:'ne', name:'DOCKS / TRANSIT', faction:'NO LIMIT', col:'#f1c40f', inc:7, ctrl:'CONTRÔLE ACTIF', pts:'208,10 392,10 392,150 208,150', cx:300, cy:80, dots:[[255,55],[345,120]]},
+    {id:'so', name:'QUARTIER OUEST', faction:'PECKERWOODS', col:'#3aa0c8', inc:4, ctrl:'ZONE FERMÉE', pts:'8,170 192,170 192,310 8,310', cx:100, cy:242, dots:[[60,235]]},
+    {id:'se', name:'ZONE URBAINE SUD', faction:'EBK HOTBOYS', col:'#00ff41', inc:9, ctrl:'CONTRÔLE ACTIF', pts:'208,170 392,170 392,310 208,310', cx:300, cy:242, dots:[[255,210],[345,265],[290,245]]},
+    {id:'ce', name:'CENTRE-VILLE', faction:'DISPUTÉ', col:'#e67e22', inc:15, ctrl:'ZONE CONTESTÉE', pts:'152,118 248,118 248,202 152,202', cx:200, cy:162, dots:[[200,160]], disputed:true},
+  ];
+
+  let polys='',dots='',labels='';
+  zones.forEach(z=>{
+    const fill=z.disputed?'url(#dispute)':z.col;
+    polys+=`<polygon class="fac-zone" data-id="${z.id}" points="${z.pts}" fill="${fill}" fill-opacity="0.18" stroke="${z.col}" stroke-opacity="0.7" stroke-width="1.4"/>`;
+    labels+=`<text x="${z.cx}" y="${z.cy-4}" text-anchor="middle" fill="#e0e8f0" font-size="9" font-family="Oswald,sans-serif" font-weight="700" letter-spacing="0.5" style="pointer-events:none">${z.name}</text>
+             <text x="${z.cx}" y="${z.cy+8}" text-anchor="middle" fill="${z.col}" font-size="7.5" font-family="JetBrains Mono,monospace" letter-spacing="0.5" style="pointer-events:none">${z.faction}</text>`;
+    z.dots.forEach(d=>{
+      dots+=`<g style="pointer-events:none"><circle cx="${d[0]}" cy="${d[1]}" r="2.5" fill="${z.col}"/>
+        <circle cx="${d[0]}" cy="${d[1]}" r="2.5" fill="none" stroke="${z.col}" stroke-width="1.2">
+          <animate attributeName="r" from="2.5" to="12" dur="2.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.85" to="0" dur="2.4s" repeatCount="indefinite"/>
+        </circle></g>`;
+    });
+  });
+  const roads=`<line x1="200" y1="0" x2="200" y2="320" stroke="#16213a" stroke-width="7"/><line x1="0" y1="160" x2="400" y2="160" stroke="#16213a" stroke-width="7"/><line x1="200" y1="0" x2="200" y2="320" stroke="#4a6080" stroke-width="0.6" stroke-dasharray="4 6"/><line x1="0" y1="160" x2="400" y2="160" stroke="#4a6080" stroke-width="0.6" stroke-dasharray="4 6"/>`;
+  const svg=`<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="dispute" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e67e22" fill-opacity="0.1"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e67e22" stroke-width="2.5" stroke-opacity="0.5"/></pattern></defs>
+    <rect x="1" y="1" width="398" height="318" fill="#060910"/>
+    ${roads}${polys}${dots}${labels}
+  </svg>`;
+
+  const container=document.getElementById('faction-map');
+  if(!container)return;
+  container.innerHTML=svg;
+
+  const tip=document.getElementById('map-tooltip');
+  const wrap=container.parentElement;
+  container.querySelectorAll('.fac-zone').forEach(el=>{
+    const z=zones.find(zz=>zz.id===el.dataset.id);
+    el.addEventListener('mouseenter',()=>{
+      tip.innerHTML=`<div style="color:${z.col};font-weight:bold;letter-spacing:.08em;font-family:Oswald,sans-serif">${z.name}</div>
+        <div style="color:#4a6080">FACTION : <span style="color:#e0e8f0">${z.faction}</span></div>
+        <div style="color:#4a6080">STATUT : <span style="color:${z.col}">${z.ctrl}</span></div>
+        <div style="color:#4a6080">INCIDENTS / 72H : <span style="color:#e0e8f0">${z.inc}</span></div>`;
+      tip.classList.add('show');
+    });
+    el.addEventListener('mousemove',(e)=>{
+      const r=wrap.getBoundingClientRect();
+      tip.style.left=(e.clientX-r.left)+'px';
+      tip.style.top=(e.clientY-r.top)+'px';
+    });
+    el.addEventListener('mouseleave',()=>tip.classList.remove('show'));
+  });
+
+  // Liste des zones sous la carte
+  const list=document.getElementById('zone-list');
+  if(list){
+    list.innerHTML=zones.map(z=>`
+      <div class="flex items-center justify-between px-3 py-2 text-xs" style="background:${z.col}14;border-left:3px solid ${z.col}">
+        <span style="color:${z.col}">● ${z.name} — <span style="color:#a8c4d8">${z.faction}</span></span>
+        <span class="text-fbi-muted">${z.inc} INCIDENTS / 72H</span>
+      </div>`).join('');
+  }
+}
+
+// ── VESTIAIRE ──
+function mannequin(skin,top,bottom,shoes,acc){
+  // figure stylisée vue de face — couleurs paramétrables
+  return `<svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- jambes / bas -->
+    <rect x="38" y="118" width="10" height="62" rx="3" fill="${bottom}"/>
+    <rect x="52" y="118" width="10" height="62" rx="3" fill="${bottom}"/>
+    <!-- chaussures -->
+    <rect x="35" y="178" width="15" height="9" rx="2" fill="${shoes}"/>
+    <rect x="50" y="178" width="15" height="9" rx="2" fill="${shoes}"/>
+    <!-- torse / haut -->
+    <path d="M34 70 Q50 62 66 70 L70 122 Q50 128 30 122 Z" fill="${top}"/>
+    <!-- bras -->
+    <rect x="24" y="72" width="9" height="50" rx="4" fill="${top}"/>
+    <rect x="67" y="72" width="9" height="50" rx="4" fill="${top}"/>
+    <!-- mains -->
+    <circle cx="28.5" cy="126" r="4.5" fill="${skin}"/>
+    <circle cx="71.5" cy="126" r="4.5" fill="${skin}"/>
+    <!-- cou -->
+    <rect x="45" y="58" width="10" height="12" fill="${skin}"/>
+    <!-- tête -->
+    <circle cx="50" cy="44" r="15" fill="${skin}"/>
+    <!-- accessoire tête (masque/casquette) -->
+    ${acc?`<path d="M35 40 Q50 30 65 40 L65 46 Q50 42 35 46 Z" fill="${acc}"/>`:''}
+  </svg>`;
+}
+
+const TENUES=[
+  {nom:'TENUE DE TERRAIN',type:'OPÉRATION / COMBAT',faction:'NLA',col:'#c0392b',
+   skin:'#caa07a',top:'#1b1f26',bottom:'#23272e',shoes:'#0d0f12',acc:'#111',
+   items:[['Masque','Cagoule tactique noire'],['Haut','Hoodie + gilet pare-balles'],['Bas','Pantalon cargo renforcé'],['Chaussures','Rangers montantes'],['Accessoires','Gants, holster, radio']],
+   note:'Tenue discrète pour opérations terrain. Aucun signe distinctif visible.'},
+  {nom:'TENUE CIVILE',type:'INFILTRATION',faction:'NLA',col:'#3aa0c8',
+   skin:'#caa07a',top:'#445a73',bottom:'#2b3a4a',shoes:'#d8d8d8',acc:'#2b3a4a',
+   items:[['Couvre-chef','Casquette neutre'],['Haut','Chemise / veste passe-partout'],['Bas','Jean classique'],['Chaussures','Baskets banales'],['Accessoires','Sac à dos, téléphone']],
+   note:'Profil passe-partout. Objectif : se fondre dans la foule sans attirer l\'attention.'},
+  {nom:'TENUE D\'APPARAT',type:'CONSEIL DES 75',faction:'NLA',col:'#f1c40f',
+   skin:'#caa07a',top:'#0e0e12',bottom:'#0e0e12',shoes:'#1a1a1a',acc:null,
+   items:[['Haut','Costume noir sur mesure'],['Chemise','Chemise sombre + cravate'],['Bas','Pantalon de costume'],['Chaussures','Souliers cuir'],['Accessoires','Gants, montre, insigne ████']],
+   note:'Réservée aux réunions de direction et apparitions officielles internes.'},
+  {nom:'TENUE COUP DE POING',type:'ASSAUT',faction:'NLA',col:'#e67e22',
+   skin:'#caa07a',top:'#161616',bottom:'#161616',shoes:'#0a0a0a',acc:'#000',
+   items:[['Masque','Masque intégral'],['Haut','Combinaison sombre'],['Bas','Combinaison sombre'],['Chaussures','Bottes tactiques'],['Accessoires','Gants, équipement ████']],
+   note:'Anonymat total. Déployée pour les opérations rapides et coordonnées.'},
+];
+
+function renderVestiaire(){
+  const grid=document.getElementById('vestiaire-grid');
+  if(!grid)return;
+  TENUES.forEach((t,i)=>{
+    const card=document.createElement('div');
+    card.className='tenue-card fade-up';
+    card.style.animationDelay=(i*0.07)+'s';
+    const itemsHtml=t.items.map(it=>`<div class="tenue-item"><span class="text-fbi-muted">${it[0]}</span><span class="text-white" style="text-align:right">${it[1]}</span></div>`).join('');
+    card.innerHTML=`
+    <div class="tenue-figure">${mannequin(t.skin,t.top,t.bottom,t.shoes,t.acc)}</div>
+    <div class="p-4">
+      <div style="font-size:.55rem;letter-spacing:.2em;color:#4a6080;margin-bottom:3px">PRESET #${String(i+1).padStart(2,'0')} · ${t.faction}</div>
+      <div class="text-white font-bold" style="font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:.06em">${t.nom}</div>
+      <div style="display:inline-block;margin-top:6px;margin-bottom:10px;border:1px solid ${t.col}55;color:${t.col};font-size:.55rem;letter-spacing:.1em;padding:1px 8px">${t.type}</div>
+      <div>${itemsHtml}</div>
+      <p class="text-fbi-muted" style="font-size:.6rem;line-height:1.6;margin-top:10px;border-top:1px solid rgba(74,96,128,.15);padding-top:8px">${t.note}</p>
+    </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ── NAV SCROLL SPY ──
+const sections=['sec-overview','sec-ops','sec-hier','sec-projets','sec-operateurs','sec-armurerie','sec-vestiaire','sec-intercepts'];
+function updateActiveNav(){
+  const headerH=document.querySelector('.site-header')?.offsetHeight||80;
+  let current=sections[0];
+  for(const id of sections){
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=headerH+40) current=id;
+  }
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-target="${current}"]`)?.classList.add('active');
+}
+window.addEventListener('scroll',updateActiveNav,{passive:true});
+updateActiveNav();
+
+// ── INIT ──
+renderDossiers();
+renderProjets();
+renderOperateurs();
+renderArmurerie();
+renderMap();
+renderVestiaire();
+
+// ── BINARY RAIN ──
+(function(){
+  const canvas=document.getElementById('binary-rain');
+  const ctx=canvas.getContext('2d');
+  const chars='01';
+  let cols,drops;
+  const fontSize=13;
+  function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    cols=Math.floor(canvas.width/fontSize);
+    drops=Array.from({length:cols},()=>Math.random()*-100);
+  }
+  function draw(){
+    ctx.fillStyle='rgba(3,5,8,0.05)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<cols;i++){
+      const char=chars[Math.floor(Math.random()*chars.length)];
+      const x=i*fontSize;
+      const y=drops[i]*fontSize;
+      const headAlpha=0.9+Math.random()*0.1;
+      ctx.fillStyle=`rgba(200,255,200,${headAlpha})`;
+      ctx.font=`bold ${fontSize}px 'JetBrains Mono',monospace`;
+      ctx.fillText(char,x,y);
+      if(drops[i]>1){
+        const trailChar=chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillStyle='rgba(0,255,65,0.7)';
+        ctx.font=`${fontSize}px 'JetBrains Mono',monospace`;
+        ctx.fillText(trailChar,x,y-fontSize);
+      }
+      if(y>canvas.height&&Math.random()>0.975) drops[i]=0;
+      drops[i]+=0.5;
+    }
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  setInterval(draw,50);
+})();
+
+// ── BOOT / HACK INTRO + FAUSSE INTRUSION ──
+(function(){
+  const boot=document.getElementById('boot-screen');
+  const term=document.getElementById('boot-terminal');
+  const prompt=document.getElementById('boot-prompt');
+  const progWrap=document.getElementById('boot-progress-wrap');
+  const prog=document.getElementById('boot-progress');
+  const status=document.getElementById('boot-status');
+  if(!boot)return;
+  let started=false;
+  document.body.style.overflow='hidden';
+
+  const lines=[
+    '> INITIALISATION DU TERMINAL SÉCURISÉ...',
+    '> CONNEXION AU SERVEUR [ intro wl ]...',
+    '> HANDSHAKE CHIFFRÉ RSA-4096... OK',
+    '> BYPASS AUTHENTIFICATION... ████████ OK',
+    '> INJECTION PAYLOAD... OK',
+    '> CONTOURNEMENT PARE-FEU FÉDÉRAL...',
+    '> ACCÈS BASE DE DONNÉES NLA... ÉTABLI',
+  ];
+
+  // ---- son d'alerte (autorisé car déclenché par interaction) ----
+  function beep(freq,dur,vol){
+    try{
+      const ac=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.connect(g);g.connect(ac.destination);
+      o.type='square';o.frequency.value=freq;g.gain.value=vol||0.035;
+      o.start();setTimeout(()=>o.stop(),dur);
+    }catch(e){}
+  }
+
+  function typeLine(text,cb,cls){
+    let i=0;
+    const div=document.createElement('div');
+    if(cls)div.className=cls;
+    term.appendChild(div);
+    const speed=9+Math.random()*12;
+    const t=setInterval(()=>{
+      div.textContent=text.slice(0,++i);
+      if(i>=text.length){clearInterval(t);cb&&cb();}
+    },speed);
+  }
+  function typeKV(prefix,val,cb){
+    const div=document.createElement('div');div.className='intr-line';
+    const pre=document.createElement('span');const v=document.createElement('span');
+    v.className='intr-val';div.appendChild(pre);div.appendChild(v);term.appendChild(div);
+    let i=0;const t=setInterval(()=>{
+      pre.textContent=prefix.slice(0,++i);
+      if(i>=prefix.length){clearInterval(t);v.textContent=val;cb&&cb();}
+    },9);
+  }
+
+  // ---- données (IP/fournisseur = factices ; reste = lecture navigateur, pour l'effet) ----
+  function rint(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+  const fakeIP=[rint(11,223),rint(0,255),rint(0,255),rint(1,254)].join('.');
+  const providers=['ORANGE S.A.','SFR','BOUYGUES TELECOM','FREE SAS','OVH SAS','VPN — RELAIS NON IDENTIFIÉ'];
+  const provider=providers[rint(0,providers.length-1)];
+  function detect(){
+    const ua=navigator.userAgent;let os='INCONNU',br='INCONNU';
+    if(/Windows NT 10/.test(ua))os='Windows 10 / 11';
+    else if(/Windows/.test(ua))os='Windows';
+    else if(/Mac OS X/.test(ua))os='macOS';
+    else if(/Android/.test(ua))os='Android';
+    else if(/iPhone|iPad|iOS/.test(ua))os='iOS';
+    else if(/Linux/.test(ua))os='Linux';
+    if(/Edg\//.test(ua))br='Edge';
+    else if(/OPR\//.test(ua))br='Opera';
+    else if(/Chrome\//.test(ua))br='Chrome';
+    else if(/Firefox\//.test(ua))br='Firefox';
+    else if(/Safari\//.test(ua))br='Safari';
+    return {os,br};
+  }
+  const d=detect();
+  let tz='INCONNUE';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}
+  const city=(tz.split('/').pop()||'??').replace(/_/g,' ');
+
+  function runIntrusion(){
+    term.innerHTML='';
+    boot.classList.add('alarm');
+    status.textContent='';
+    progWrap.style.display='none';
+    beep(880,120);setTimeout(()=>beep(660,120),160);setTimeout(()=>beep(880,160),340);
+    const alarmBeep=setInterval(()=>{beep(900,90);setTimeout(()=>beep(620,90),120);},1100);
+
+    const title=document.createElement('div');
+    title.className='intr-title';
+    title.textContent='⚠ INTRUSION DÉTECTÉE';
+    term.appendChild(title);
+
+    const trace=[
+      ['> RÉTRO-TRAÇAGE DE LA CONNEXION ENTRANTE...',''],
+      ['> ADRESSE IP DÉTECTÉE : ',fakeIP],
+      ['> FOURNISSEUR : ',provider],
+      ['> ZONE ESTIMÉE : ',city+' ('+tz+')'],
+      ['> SYSTÈME : ',d.os],
+      ['> NAVIGATEUR : ',d.br],
+      ['> RÉSOLUTION ÉCRAN : ',screen.width+'×'+screen.height],
+      ['> LANGUE SYSTÈME : ',(navigator.language||'??').toUpperCase()],
+      ['> HORODATAGE LOCAL : ',new Date().toLocaleString()],
+      ['> CIBLE VERROUILLÉE.',''],
+    ];
+    let k=0;
+    (function step(){
+      if(k<trace.length){
+        const [p,v]=trace[k];k++;
+        if(v) typeKV(p,v,()=>setTimeout(step,180+Math.random()*160));
+        else typeLine(p,()=>setTimeout(step,200),'intr-line');
+      }else{
+        status.style.color='#ff2b2b';
+        status.textContent='⚠ VOUS ÊTES SURVEILLÉ';
+        setTimeout(()=>{
+          clearInterval(alarmBeep);
+          boot.classList.remove('alarm');
+          term.innerHTML='';
+          status.style.color='#00ff41';
+          status.textContent='';
+          typeLine('> NEUTRALISATION DE LA MENACE... OK',()=>{
+            typeLine('> STABILISATION DU CANAL SÉCURISÉ...',()=>{
+              beep(523,90);setTimeout(()=>beep(784,140),120);
+              status.style.color='#00ff41';
+              status.textContent='● ACCÈS AUTORISÉ — BIENVENUE';
+              setTimeout(()=>{
+                boot.classList.add('gone');
+                document.body.style.overflow='';
+                setTimeout(()=>boot.remove(),750);
+              },1000);
+            });
+          });
+        },1600);
+      }
+    })();
+  }
+
+  function runHack(){
+    if(started)return;started=true;
+    prompt.style.display='none';
+    progWrap.style.display='block';
+    let idx=0;
+    (function next(){
+      if(idx<lines.length){
+        typeLine(lines[idx],()=>{
+          idx++;
+          prog.style.width=Math.round(idx/lines.length*100)+'%';
+          setTimeout(next,140+Math.random()*200);
+        });
+      }else{
+        prog.style.width='100%';
+        setTimeout(runIntrusion,500);
+      }
+    })();
+  }
+
+  window.addEventListener('keydown',runHack);
+  boot.addEventListener('click',runHack);
+  boot.addEventListener('touchstart',runHack,{passive:true});
+})();
+
+</script>
+</body>
+</html>
